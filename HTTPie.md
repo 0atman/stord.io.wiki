@@ -1,7 +1,7 @@
 
 ### POST
 
-{% highlight shell linenos=table %}
+```shell
 http post 'stord.io/key?auth=1234' hello=world
 ```
 
