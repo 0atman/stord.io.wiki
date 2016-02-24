@@ -1,0 +1,39 @@
+### POST
+
+```python
+>>> import requests
+>>> requests.post('http://stord.io/key?auth=1234', data={'hello':'world'}).text
+u'{"hello": "world"}\n'
+```
+
+### GET
+
+```python
+>>> import requests
+>>> requests.get('http://stord.io/key/hello?auth=1234').json()
+{"hello": "world"}
+```
+
+Easy! Lets throw together a few functions to store data simply:
+
+```python
+import requests
+
+
+base_url = 'http://stord.io/key/'
+
+def get(key):
+    return requests.get(base_url + key, {'auth': '1234'}).json()
+
+def put(key, value):
+    return requests.put(base_url + key, {'auth': '1234', 'data': value}).json()
+
+>>> get('hello')
+{"hello": "world"}
+
+>>> put('hello', 'universe')
+{"hello": "world"}
+
+>>> get('hello')
+{"hello": "universe"}
+```
